@@ -1,35 +1,49 @@
 {
-  "name": "welcome-to-mars",
+  "name": "vue-boilerplate",
+  "version": "0.0.0",
   "private": true,
-  "description": "A convenient and beautiful authentication form",
-  "version": "0.0.1",
-  "author": "Nikita Dronov",
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite ",
+    "build": "run-p type-check \"build-only {@}\" --",
+    "preview": "vite preview",
+    "build-only": "vite build",
+    "check:types": "vue-tsc --build",
+    "check:scripts": "eslint . --fix --cache",
+    "check:styles": "stylelint '**/*.{vue,css,scss}' --fix",
+    "check:format": "prettier --write --experimental-cli src/",
+    "check:all": "npm run check:format && npm run check:styles && npm run check:scripts && npm run check:types"
+  },
   "dependencies": {
-    "gatsby": "5.4.2",
-    "gatsby-plugin-image": "3.4.0",
-    "gatsby-plugin-manifest": "5.4.0",
-    "gatsby-plugin-sharp": "5.4.0",
-    "gatsby-source-filesystem": "5.4.0",
-    "gatsby-transformer-sharp": "5.4.0",
-    "react": "18.2.0",
-    "react-dom": "18.2.0"
+    "@tailwindcss/vite": "^4.1.17",
+    "vue": "^3.5.25"
   },
   "devDependencies": {
-    "gh-pages": "5.0.0",
-    "prettier": "2.8.3"
-  },
-  "keywords": [
-    "mars"
-  ],
-  "license": "0BSD",
-  "scripts": {
-    "build": "gatsby build",
-    "develop": "gatsby develop",
-    "deploy": "gatsby build --prefix-paths && gh-pages -d public",
-    "format": "prettier --write \"**/*.{js,jsx,ts,tsx,json,md,css}\"",
-    "start": "gatsby develop",
-    "serve": "gatsby serve",
-    "clean": "gatsby clean",
-    "test": "echo \"Write tests! -> https://gatsby.dev/unit-testing\" && exit 1"
+    "@tsconfig/node24": "^24.0.3",
+    "@types/node": "^24.10.1",
+    "@vitejs/plugin-vue": "^6.0.2",
+    "@vue/eslint-config-prettier": "^10.2.0",
+    "@vue/eslint-config-typescript": "^14.6.0",
+    "@vue/tsconfig": "^0.8.1",
+    "autoprefixer": "^10.4.22",
+    "eslint": "^9.39.1",
+    "eslint-plugin-vue": "~10.5.1",
+    "jiti": "^2.6.1",
+    "npm-run-all2": "^8.0.4",
+    "postcss": "^8.5.6",
+    "postcss-html": "^1.8.0",
+    "prettier": "3.6.2",
+    "stylelint": "^16.26.0",
+    "stylelint-config-recess-order": "^7.4.0",
+    "stylelint-config-recommended-vue": "^1.6.1",
+    "stylelint-config-standard": "^39.0.1",
+    "tailwindcss": "^4.1.17",
+    "typescript": "~5.9.0",
+    "vite": "npm:rolldown-vite@latest",
+    "vite-plugin-vue-devtools": "^8.0.5",
+    "vue-tsc": "^3.1.5"
   }
 }
